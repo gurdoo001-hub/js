@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyFlow - Conversor de Moedas em Tempo Real</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="arquivo.js" ></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER/NAVEGAÇÃO -->
+    <header class="header" id="header">
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <div class="logo-section">
+                    <i class="fas fa-coins logo-icon"></i>
+                    <h1 class="logo" id="logo">CurrencyFlow</h1>
+                </div>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#conversor" class="nav-link active" data-section="conversor">Conversor</a></li>
+                    <li><a href="#taxas" class="nav-link" data-section="taxas">Taxas</a></li>
+                    <li><a href="#graficos" class="nav-link" data-section="graficos">Gráficos</a></li>
+                    <li><a href="#historico" class="nav-link" data-section="historico">Histórico</a></li>
+                    <li><a href="#contato" class="nav-link" data-section="contato">Contato</a></li>
+                </ul>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECTION HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Converta Moedas com Facilidade</h2>
+            <p class="hero-subtitle">As taxas de câmbio mais atualizadas em tempo real</p>
+            <button class="hero-btn" id="heroBtnConversor">Começar Agora</button>
+        </div>
+        <div class="hero-background">
+            <div class="floating-coin" id="floatingCoin1">💵</div>
+            <div class="floating-coin" id="floatingCoin2">€</div>
+            <div class="floating-coin" id="floatingCoin3">¥</div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- SEÇÃO CONVERSOR -->
+        <section class="section-conversor" id="conversor" data-section-id="conversor">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-exchange-alt"></i> Conversor de Moedas
+                </h2>
+
+                <div class="conversor-wrapper">
+                    <!-- COLUNA ESQUERDA -->
+                    <div class="conversor-column" id="leftColumn">
+                        <label for="moedaOrigem" class="label-form">De qual moeda?</label>
+                        <div class="input-group" id="input-group">
+                            <select 
+                                name="moedaOrigem" 
+                                id="moedaOrigem" 
+                                class="select-moeda" 
+                                data-type="origem">
+                                <option value="">-- Selecione uma moeda --</option>
+                                <option value="USD">USD - Dólar Americano</option>
+                                <option value="BRL">BRL - Real Brasileiro</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - Libra Esterlina</option>
+                                <option value="JPY">JPY - Iene Japonês</option>
+                                <option value="AUD">AUD - Dólar Australiano</option>
+                                <option value="CAD">CAD - Dólar Canadense</option>
+                                <option value="CHF">CHF - Franco Suíço</option>
+                                <option value="CNY">CNY - Yuan Chinês</option>
+                                <option value="INR">INR - Rúpia Indiana</option>
+                                <option value="MXN">MXN - Peso Mexicano</option>
+                                <option value="ZAR">ZAR - Rand Sul-africano</option>
+                                <option value="SGD">SGD - Dólar de Singapura</option>
+                                <option value="HKD">HKD - Dólar de Hong Kong</option>
+                                <option value="NZD">NZD - Dólar Neozelandês</option>
+                                <option value="SEK">SEK - Coroa Sueca</option>
+                                <option value="NOK">NOK - Coroa Norueguesa</option>
+                                <option value="KRW">KRW - Won Coreano</option>
+                                <option value="AED">AED - Dirham Emiradense</option>
+                                <option value="SAR">SAR - Rial Saudita</option>
+                            </select>
+                            <i class="fas fa-flag select-icon"></i>
+                        </div>
+
+                        <label for="valorOrigem" class="label-form">Quantidade</label>
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                name="valorOrigem" 
+                                id="valorOrigem" 
+                                class="input-valor" 
+                                placeholder="Digite o valor"
+                                min="0"
+                                step="0.01"
+                                value="1">
+                            <span class="currency-symbol" id="simboloOrigem">$</span>
+                        </div>
+
+                        <div class="info-box" id="infoOrigem">
+                            <p class="info-text">Taxa: <span class="taxa-value">--</span></p>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO TROCA -->
+                    <div class="conversor-swap">
+                        <button class="btn-swap" id="btnSwap" title="Trocar moedas">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+
+                    <!-- COLUNA DIREITA -->
+                    <div class="conversor-column" id="rightColumn">
+                        <label for="moedaDestino" class="label-form">Para qual moeda?</label>
+                        <div class="input-group">
+                            <select 
+                                name="moedaDestino" 
+                                id="moedaDestino" 
+                                class="select-moeda" 
+                                data-type="destino">
+                                <option value="">-- Selecione uma moeda --</option>
+                                <option value="USD">USD - Dólar Americano</option>
+                                <option value="BRL" selected>BRL - Real Brasileiro</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - Libra Esterlina</option>
+                                <option value="JPY">JPY - Iene Japonês</option>
+                                <option value="AUD">AUD - Dólar Australiano</option>
+                                <option value="CAD">CAD - Dólar Canadense</option>
+                                <option value="CHF">CHF - Franco Suíço</option>
+                                <option value="CNY">CNY - Yuan Chinês</option>
+                                <option value="INR">INR - Rúpia Indiana</option>
+                                <option value="MXN">MXN - Peso Mexicano</option>
+                                <option value="ZAR">ZAR - Rand Sul-africano</option>
+                                <option value="SGD">SGD - Dólar de Singapura</option>
+                                <option value="HKD">HKD - Dólar de Hong Kong</option>
+                                <option value="NZD">NZD - Dólar Neozelandês</option>
+                                <option value="SEK">SEK - Coroa Sueca</option>
+                                <option value="NOK">NOK - Coroa Norueguesa</option>
+                                <option value="KRW">KRW - Won Coreano</option>
+                                <option value="AED">AED - Dirham Emiradense</option>
+                                <option value="SAR">SAR - Rial Saudita</option>
+                            </select>
+                            <i class="fas fa-flag select-icon"></i>
+                        </div>
+
+                        <label for="valorDestino" class="label-form">Valor Convertido</label>
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                name="valorDestino" 
+                                id="valorDestino" 
+                                class="input-valor" 
+                                placeholder="Resultado da conversão"
+                                disabled
+                                readonly>
+                            <span class="currency-symbol" id="simboloDestino">R$</span>
+                        </div>
+
+                        <div class="info-box" id="infoDestino">
+                            <p class="info-text">Taxa: <span class="taxa-value">--</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTÕES DE AÇÃO -->
+                <div class="action-buttons">
+                    <button class="btn-primary" id="btnConverter" name="btnConverter">
+                        <i class="fas fa-calculator"></i> Converter
+                    </button>
+                    <button class="btn-secondary" id="btnLimpar" name="btnLimpar">
+                        <i class="fas fa-redo"></i> Limpar
+                    </button>
+                    <button class="btn-secondary" id="btnCopiar" name="btnCopiar">
+                        <i class="fas fa-copy"></i> Copiar Resultado
+                    </button>
+                </div>
+
+                <!-- RESULTADO -->
+                <div class="resultado-box" id="resultadoBox" style="display: none;">
+                    <h3 class="resultado-title">Resultado da Conversão</h3>
+                    <p class="resultado-text" id="resultadoText">
+                        <span id="resultadoValor">1.00</span> 
+                        <span id="resultadoMoedaOrig">USD</span> = 
+                        <span id="resultadoValorConvertido">5.20</span> 
+                        <span id="resultadoMoedaDest">BRL</span>
+                    </p>
+                    <p class="resultado-data" id="resultadoData">Atualizado em: --</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO TAXAS -->
+        <section class="section-taxas" id="taxas" data-section-id="taxas">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i> Taxas de Câmbio
+                </h2>
+
+                <div class="taxas-filters">
+                    <input 
+                        type="text" 
+                        id="filtroTaxas" 
+                        name="filtroTaxas"
+                        class="input-filtro" 
+                        placeholder="Filtrar por moeda ou código..."
+                        autocomplete="off">
+                    <select id="ordenarTaxas" name="ordenarTaxas" class="select-ordem">
+                        <option value="nome">Ordenar por Nome</option>
+                        <option value="taxa">Ordenar por Taxa</option>
+                        <option value="variacao">Ordenar por Variação</option>
+                    </select>
+                </div>
+
+                <div class="taxas-grid" id="taxasGrid">
+                    <div class="taxa-card" data-moeda="USD">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">USD</span>
+                            <span class="taxa-emoji">💵</span>
+                        </div>
+                        <h3 class="taxa-nome">Dólar Americano</h3>
+                        <p class="taxa-valor">1.00</p>
+                        <div class="taxa-variacao up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="variacao-valor">+2.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="EUR">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">EUR</span>
+                            <span class="taxa-emoji">€</span>
+                        </div>
+                        <h3 class="taxa-nome">Euro</h3>
+                        <p class="taxa-valor">1.10</p>
+                        <div class="taxa-variacao down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span class="variacao-valor">-1.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="BRL">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">BRL</span>
+                            <span class="taxa-emoji">🇧🇷</span>
+                        </div>
+                        <h3 class="taxa-nome">Real Brasileiro</h3>
+                        <p class="taxa-valor">5.20</p>
+                        <div class="taxa-variacao up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="variacao-valor">+0.8%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="GBP">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">GBP</span>
+                            <span class="taxa-emoji">£</span>
+                        </div>
+                        <h3 class="taxa-nome">Libra Esterlina</h3>
+                        <p class="taxa-valor">1.27</p>
+                        <div class="taxa-variacao neutral">
+                            <i class="fas fa-minus"></i>
+                            <span class="variacao-valor">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="JPY">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">JPY</span>
+                            <span class="taxa-emoji">¥</span>
+                        </div>
+                        <h3 class="taxa-nome">Iene Japonês</h3>
+                        <p class="taxa-valor">149.50</p>
+                        <div class="taxa-variacao down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span class="variacao-valor">-0.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="CNY">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">CNY</span>
+                            <span class="taxa-emoji">¥</span>
+                        </div>
+                        <h3 class="taxa-nome">Yuan Chinês</h3>
+                        <p class="taxa-valor">6.45</p>
+                        <div class="taxa-variacao up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="variacao-valor">+1.0%</span>
+                        </div>
+                    </div>
+
+                    <div class="taxa-card" data-moeda="AUD">
+                        <div class="taxa-header">
+                            <span class="taxa-codigo">AUD</span>
+                            <span class="taxa-emoji">A$</span>
+                        </div>
+                        <h3 class="taxa-nome">Dólar Australiano</h3>
+                        <p class="taxa-valor">0.75</p>
+                        <div class="taxa-variacao down">
+                            <i class="fas fa-arrow-down"></i> 
+                            <span class="variacao-valor">-0.3%</span>
+                        </div>
+                    </div>  
+                </div>
+            </div>
+        </section>
+        
+        
+   
+</body>
+
+</html>
